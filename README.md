@@ -1,5 +1,7 @@
 # Vector Press 2.0
 
+[下载 Mac 安装包](https://github.com/qdasAFYA/vector-press/releases/download/v2.0.0/VectorPress-2.0-OpenSource.zip) · [版本说明与 SHA-256](https://github.com/qdasAFYA/vector-press/releases/tag/v2.0.0) · [MIT 许可证](LICENSE)
+
 用一张 PNG、JPG 或 WebP 制作可以继续修改的矢量稿。支持在 Codex 对话中用中文下达任务，也可直接用 Mac 终端处理单张或整批图片。
 
 | 图文分层后的矢量稿 | 从 AI 回读的锚点 |
@@ -18,7 +20,17 @@
 
 ## 2　安装到当前用户
 
-下载 `VectorPress-2.0-OpenSource.zip`，双击解压。把解压出的 `vector-press` 文件夹放在 Mac 的“下载”目录。打开“终端”粘贴这一行。
+### 方法一　终端一行安装
+
+已装 Git 的用户可在可写目录中执行。命令会下载固定版本 v2.0.0 到当前目录的 `vector-press` 子目录，并运行安装脚本。如果已有同名文件夹，请换一个目录。
+
+```bash
+git clone --depth 1 --branch v2.0.0 https://github.com/qdasAFYA/vector-press.git && bash vector-press/install.sh
+```
+
+### 方法二　下载 ZIP 安装
+
+下载 [VectorPress-2.0-OpenSource.zip](https://github.com/qdasAFYA/vector-press/releases/download/v2.0.0/VectorPress-2.0-OpenSource.zip)，双击解压。把解压出的 `vector-press` 文件夹放在 Mac 的“下载”目录。打开“终端”粘贴这一行。
 
 ```bash
 bash "$HOME/Downloads/vector-press/install.sh"
@@ -26,9 +38,11 @@ bash "$HOME/Downloads/vector-press/install.sh"
 
 也可在完整源码目录里双击 `Install.command`。如果系统阻止运行，先核验下载来源与安装脚本，无需关闭系统安全保护。若使用 Git 克隆或下载的是仓库源码，进入包含 `SKILL.md` 的文件夹后运行 `bash install.sh`。
 
-**也可以把以下文字和开源 ZIP 一起交给有本地文件权限的 Codex。**
+### 方法三　让 Codex 帮你安装
 
-> 请先检查这份 Vector Press 2.0 的源码和安装脚本。确认 Mac 已有 VectorCraft CLI 和 Python 3.11 或 3.12，再运行包内的 bash install.sh，安装到当前用户的 ~/.agents/skills/vector-press。不要覆盖旧版，完成后运行自检并告诉我结果。
+在能访问本地文件和 GitHub 的 Codex 对话中粘贴下面这段话。
+
+> 请从 https://github.com/qdasAFYA/vector-press 取出 v2.0.0 标签对应的源码，先检查安装脚本。确认 Mac 已有 VectorCraft CLI 和 Python 3.11 或 3.12，再运行包内的 bash install.sh，安装到当前用户的 ~/.agents/skills/vector-press。不要覆盖旧版，完成后运行自检并告诉我结果。
 
 安装脚本会检查是否已有同名技能，创建隔离环境，从 Python 包索引下载依赖，运行一次真实导出和改字测试。出现 `PASS` 和“已安装 Vector Press 2.0”即完成。无需 sudo。若无法写入用户目录，请在本机终端执行。安装目标是当前 Mac 用户下的各项目，不同步到其他设备或网页账户。
 
